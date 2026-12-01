@@ -22,7 +22,7 @@ BASE = os.path.dirname(os.path.abspath(sys.executable if getattr(sys, "frozen", 
 
 playlist_root_complex = os.path.join(BASE, "Assets", "Playlists")
 audio_processing_root_complex = os.path.join(BASE, "Assets", "Playlists", "AudioProcessingTempFiles")
-controlfont = os.path.join(BASE, "Assets", "Orbitron-Regular.ttf")
+controlfont = os.path.join(BASE, "Assets", "ShantellSans-SemiBold.ttf")
 controlimages = os.path.join(BASE, "Assets", "Images")
 controlicon = os.path.join(BASE, "Assets", "Voyager Icon.png")
 os.makedirs(audio_processing_root_complex, exist_ok=True)
