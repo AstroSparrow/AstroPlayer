@@ -30,6 +30,7 @@ _**Backstory:**_ I was originally trying to make a simple python script using py
 | ← / → | Previous / Next Track |
 | Space | Pause / Resume |
 | + / - | Global Volume Control |
+| V | Lock the Volume Controls |
 | , / . | Switch Playlists |
 | P | Toggle Playlist View |
 | L | Toggle Current Song Looping |

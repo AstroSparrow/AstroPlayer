@@ -41,6 +41,7 @@ controlicon = pygame.image.load(controlicon)
 pygame.display.set_icon(controlicon)
 controlclock = pygame.time.Clock()
 controlfontactual = pygame.font.Font(controlfont, 20)
+controlfontactual_ButSmaller = pygame.font.Font(controlfont, 14)
 imagefiles = os.listdir(controlimages)
 screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("AstroPlayer")
@@ -94,6 +95,8 @@ Nightcore_Value = 1.2
 Nightcore_Semitones = 3
 Slowed_Semitones = -3
 ReverbValue = 0.4
+GlobalVolumeControlsLock = False
+
 '''
 def ShowStandbyMessage():
     StandbyText = controlfontactual.render(
@@ -366,6 +369,9 @@ while running:
             elif (event.key == pygame.K_s and AudioEffectsIdentifier_Nightcore_Bool == False): #'S' for Slowed+Reverb Toggle, Will not work with Nightcore Toggled Already
                 AudioEffectsIdentifier_Slowed_Bool = not AudioEffectsIdentifier_Slowed_Bool
                 play_track(current_track, current_playlist)
+            
+            elif (event.key == pygame.K_v):
+                GlobalVolumeControlsLock = not GlobalVolumeControlsLock
                 
             '''    
             elif (event.key == pygame.K_s and AudioEffectsIdentifier_Nightcore_Bool == True):
@@ -381,12 +387,12 @@ while running:
             elif (event.key == pygame.K_UP and playlist_view_bool == True):
                 playlist_scroll = playlist_scroll - 1
             '''
-    if (keyboard.is_pressed('plus')):
+    if (keyboard.is_pressed('plus') and GlobalVolumeControlsLock == False):
         time.sleep(0.1)
         Volume = min(Volume + 0.1, 1.0)
         pygame.mixer.music.set_volume(Volume)
 
-    elif (keyboard.is_pressed('-')):
+    elif (keyboard.is_pressed('-') and GlobalVolumeControlsLock == False):
         time.sleep(0.1)
         Volume = max(Volume - 0.1, 0.0)
         pygame.mixer.music.set_volume(Volume)
@@ -432,6 +438,8 @@ while running:
     ImageNameText.set_alpha(200)
     currentplaylistname = os.path.basename(playlistpaths[currentplaylistindex])
     controlplaylisttext = controlfontactual.render("Current Playlist: ", True, (136, 231, 136))
+    VolumeControlsLockText = controlfontactual_ButSmaller.render("[Volume Controls Locked]", True, (230, 204, 2))
+    VolumeControlsLockText.set_alpha(200)
     playlisttextactual = controlfontactual.render(currentplaylistname, True, (255, 255, 255))
     playlisttextunittotalwidth = controlplaylisttext.get_width() + playlisttextactual.get_width()
     starting_x_forplaylisttextunit = (screen.get_width() - playlisttextunittotalwidth) // 2
@@ -498,6 +506,8 @@ True,
             screen.blit(NightcoreStatusText, (40, 330))
         if (AudioEffectsIdentifier_Slowed_Bool == True):
             screen.blit(SlowedReverbStatusText, (40, 330))
+        if (GlobalVolumeControlsLock == True):
+            screen.blit(VolumeControlsLockText, (580, 540))
         screen.blit(volumetext, (600, 510))
         #screen.blit(controlplaylisttext, playlisttextrect)
         screen.blit(controlplaylisttext, (starting_x_forplaylisttextunit, 20))
